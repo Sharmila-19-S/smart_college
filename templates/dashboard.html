@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classroom IoT Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <main class="container">
+    <section class="panel hero">
+      <div>
+        <p class="kicker">Smart Classroom</p>
+        <h1>Fan Control Dashboard</h1>
+        <p class="sub">Real-time relay control via ESP8266 endpoints.</p>
+      </div>
+      <div class="meta">
+        <div class="chip" id="connChip">Checking connection...</div>
+        <div class="chip" id="clockChip">--:--:--</div>
+      </div>
+    </section>
+
+    <section class="panel controls">
+      <button class="btn btn-on" id="allOnBtn">Turn All ON</button>
+      <button class="btn btn-off" id="allOffBtn">Turn All OFF</button>
+      <button class="btn btn-soft" id="refreshBtn">Refresh</button>
+    </section>
+
+    <section class="grid" id="fanGrid"></section>
+
+    <section class="panel log-panel">
+      <h2>Activity</h2>
+      <div id="logBox" class="log-box"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+body {
+  @apply min-h-screen bg-slate-950 text-slate-100 font-sans;
+  background-image: radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.25), transparent 40%), radial-gradient(circle at 90% 20%, rgba(34, 211, 238, 0.18), transparent 35%), linear-gradient(160deg, #020617, #0b1022 45%, #020617);
+}
+
+html.light body {
+  @apply bg-slate-100 text-slate-800;
+  background-image: radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.18), transparent 35%), radial-gradient(circle at 90% 20%, rgba(16, 185, 129, 0.14), transparent 30%), linear-gradient(160deg, #f3f6ff, #e8eefc 45%, #f8fbff);
+}
+
+.bg-ornament {
+  position: fixed;
+  inset: -200px auto auto -180px;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.16);
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.glass-panel {
+  @apply rounded-2xl border border-slate-700/40 bg-slate-900/55 shadow-glass backdrop-blur-xl;
+}
+
+html.light .glass-panel {
+  @apply border-slate-200 bg-white/70;
+}
+
+.chip {
+  @apply inline-flex items-center gap-1 rounded-full border border-slate-600/60 bg-slate-800/50 px-3 py-1.5 text-xs;
+}
+
+html.light .chip {
+  @apply border-slate-300 bg-white/70 text-slate-700;
+}
+
+input,
+select {
+  @apply rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-sm text-white;
+}
+
+html.light input,
+html.light select {
+  @apply border-slate-300 bg-white text-slate-900;
+}
+
+button {
+  @apply transition-transform duration-150;
+}
+
+button:active {
+  transform: translateY(1px);
+}
